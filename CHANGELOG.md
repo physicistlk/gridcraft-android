@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-28 — Rebuilt and republished (physical-mouse right-click round)
+
+| | |
+|---|---|
+| APK | `gridcraft-0.19.1-arm64-v8a-20261128.apk` — sha256 `e1f6d64e3f4c9fc5244a73d7455ca138e3d01c981b4fa67060d77ba241c18af5` (built 2026-11-28, locally signed) |
+| Upstream pin | `476448d7d9f3a5f8e93fcf7d98b47fd52293fe7f` — tag `v0.19.1` (upstream `0.19.1`, unchanged this round) |
+| Package | `ai.storyteller.gridcraft` — versionName `0.19.1`, versionCode `16782081`, minSdk 26, targetSdk 35 |
+| ABI | `arm64-v8a` only |
+| ELF page alignment | `0x4000` (16 KB) — Android 16 compatible |
+
+### Changed
+- Rebuilt and republished so the current binary is easy to identify by date. No upstream
+  version change and no port source change: this APK is byte-identical to the previous build
+  and carries the same code, including the physical-mouse fix (an external mouse's right
+  button is a real secondary click; long-press-to-menu no longer applies to a mouse).
+
 ## 2026-11-18 — Physical mouse: right button is a real secondary click
 
 | | |
