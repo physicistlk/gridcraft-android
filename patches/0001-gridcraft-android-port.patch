@@ -1,14 +1,14 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 92451aa8..2cb77214 100644
+index 5984a110..21d5dd2e 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -2049,6 +2049,20 @@ dependencies = [
-  "winresource",
+@@ -2868,6 +2868,20 @@ dependencies = [
+  "winsafe",
  ]
  
 +[[package]]
 +name = "gridcraft-android"
-+version = "0.19.1"
++version = "0.20.0"
 +dependencies = [
 + "eframe",
 + "egui",
@@ -22,8 +22,8 @@ index 92451aa8..2cb77214 100644
 +
  [[package]]
  name = "gridcraft-calc"
- version = "0.19.1"
-@@ -6460,7 +6474,6 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+ version = "0.20.0"
+@@ -7957,7 +7971,6 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
  [[package]]
  name = "winit"
  version = "0.30.13"
@@ -32,17 +32,17 @@ index 92451aa8..2cb77214 100644
   "ahash",
   "android-activity",
 diff --git a/Cargo.toml b/Cargo.toml
-index f244db53..d3dfc39c 100644
+index 143357d8..f4a096f3 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -114,4 +114,4 @@ egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev
- eframe = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
- egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
- egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6d518fc799681571963842f95b55a6b68431b15a" }
+@@ -144,4 +144,4 @@ egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev
+ eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+ egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
+ egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 -winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
 +winit = { path = "vendor/winit" }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 94b6b01e..fa00279f 100644
+index e5480eb5..ade563f1 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -41,6 +41,7 @@ impl SheetApp {
@@ -53,7 +53,7 @@ index 94b6b01e..fa00279f 100644
              printing: Default::default(),
              print_feedback_seen: None,
              synthetic: Default::default(),
-@@ -132,6 +133,8 @@ impl SheetApp {
+@@ -138,6 +139,8 @@ impl SheetApp {
          // issues the capture command (after every widget, so a command cannot be missed).
          control::drain_screenshots(self, ctx);
          control::poll(self, ctx);
@@ -62,7 +62,7 @@ index 94b6b01e..fa00279f 100644
          // Printing feedback is polled once per frame, here, so hidden windows and logic-only
          // frames still see worker completion. `ui` and the desktop app no longer poll it.
          self.poll_printing(ctx);
-@@ -142,6 +145,18 @@ impl SheetApp {
+@@ -147,6 +150,18 @@ impl SheetApp {
          self.poll_async_opens();
          self.autosave(ctx);
          self.update_title(ctx);
@@ -82,10 +82,10 @@ index 94b6b01e..fa00279f 100644
          // One window always shows a workbook, unless each workbook has a native window of its own
          // (`doc_windows` decides what having none left means).
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index 6dff45cb..df3cacae 100644
+index 68694b00..37213f12 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
-@@ -382,12 +382,16 @@ impl SheetApp {
+@@ -460,12 +460,16 @@ impl SheetApp {
              }
              "saveAs" => {
                  let suggested = self.session.active().map(|d| d.display_title()).unwrap_or_else(|| "Book1".into());
@@ -109,10 +109,10 @@ index 6dff45cb..df3cacae 100644
                      && let Some(dl) = &self.services.download
                      && let Some(b) = r.get("base64").and_then(Json::as_str).and_then(gridcraft_engine::io::base64_decode)
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
-index 194533d3..6f16f584 100644
+index 01484423..9949fd13 100644
 --- a/crates/ui-egui/src/backstage.rs
 +++ b/crates/ui-egui/src/backstage.rs
-@@ -695,8 +695,10 @@ fn save_as(app: &mut SheetApp, ui: &mut Ui, bs: &mut Backstage, out: &mut Outcom
+@@ -715,8 +715,10 @@ fn save_as(app: &mut SheetApp, ui: &mut Ui, bs: &mut Backstage, out: &mut Outcom
              .labelled_by(label.id);
      });
      ui.add_space(14.0);
@@ -125,7 +125,7 @@ index 194533d3..6f16f584 100644
      let label = if web { format!("{} (.{fmt})", lang.tr("Download")) } else { lang.tr("Browse…").to_string() };
      if square_button(ui, Icon::OpenFolder, &label).clicked() && app.commit_edit(0, 0, false, false) {
          if fmt == "xlsx" {
-@@ -747,17 +749,19 @@ pub fn export_as(app: &mut SheetApp, fmt: &str) -> bool {
+@@ -767,17 +769,19 @@ pub fn export_as(app: &mut SheetApp, fmt: &str) -> bool {
      };
      let title = app.session.active().map(|d| d.display_title()).unwrap_or_else(|| "Book1".into());
      let stem = std::path::Path::new(&title).file_stem().and_then(std::ffi::OsStr::to_str).unwrap_or("Book1").to_string();
@@ -156,10 +156,10 @@ index 194533d3..6f16f584 100644
      if app.services.download.is_none() {
          app.message = Some(("GridCraft".into(), "Exporting needs a file picker, which this window doesn't have.".into()));
 diff --git a/crates/ui-egui/src/dialogs/show.rs b/crates/ui-egui/src/dialogs/show.rs
-index e4cd5bb2..1b893396 100644
+index d2f1f0bf..4048b37e 100644
 --- a/crates/ui-egui/src/dialogs/show.rs
 +++ b/crates/ui-egui/src/dialogs/show.rs
-@@ -316,24 +316,27 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+@@ -340,24 +340,27 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
                      d.values.insert("path".into(), json!(path.clone()));
                      ok_cancel(ui, &mut confirm, &mut open);
                      if confirm {
@@ -202,18 +202,18 @@ index e4cd5bb2..1b893396 100644
                      }
                  }
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index f2bcf3cf..50b698a6 100644
+index cee822bb..e3fef6b6 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -51,6 +51,7 @@ pub mod pivot_pane;
- pub mod printing;
+@@ -58,6 +58,7 @@ pub mod printing;
+ pub mod quick_analysis;
  pub mod ribbon;
  pub mod selection_glide;
 +mod save_dialogs;
  pub mod tabs;
  pub mod text_box;
  mod text_direction;
-@@ -236,6 +237,9 @@ pub struct SheetApp {
+@@ -260,6 +261,9 @@ pub struct SheetApp {
      /// Dismissible info bar under the ribbon (open-time notices).
      pub notice: Option<Notice>,
      pub services: Services,

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-02 — Upstream 0.20.0
+
+| | |
+|---|---|
+| APK | `gridcraft-0.20.0-arm64-v8a-20261202.apk` — sha256 `b4a52428f3b41fa69dca203f997ebdb355100f1403837a71def97175fa36db86` (built 2026-12-02, locally signed) |
+| Upstream pin | `fc9fd456b70041e7beced6d295085b83349c3ea3` — tag `v0.20.0` |
+| Package | `ai.storyteller.gridcraft` — versionName `0.20.0`, versionCode `16782336`, minSdk 26, targetSdk 35 |
+| ABI | `arm64-v8a` only |
+| ELF page alignment | `0x4000` (16 KB) — Android 16 compatible |
+
+### Changed
+- Re-ported to upstream `0.20.0` (major bump). Port patch re-applied against the new tag and
+  regenerated; the port keeps file pickers, share intents, clipboard, text input/IME and mouse
+  buttons, plus the vendor/winit physical-mouse fix (an external mouse's right button is a real
+  secondary click).
+
 ## 2026-11-28 — Rebuilt and republished (physical-mouse right-click round)
 
 | | |
